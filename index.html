@@ -1,0 +1,1887 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Meu Financeiro</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+    background:#fff4f8;
+    color:#4a2635;
+    padding-bottom:90px;
+}
+
+/* CABEÇALHO */
+
+header{
+    background:linear-gradient(135deg,#e83e8c,#f783b5);
+    color:white;
+    padding:24px 18px;
+    border-radius:0 0 25px 25px;
+    box-shadow:0 5px 20px rgba(232,62,140,.25);
+}
+
+header h1{
+    font-size:25px;
+}
+
+header p{
+    margin-top:5px;
+    font-size:13px;
+    opacity:.9;
+}
+
+/* CONTAINER */
+
+.container{
+    max-width:700px;
+    margin:auto;
+    padding:15px;
+}
+
+/* MENU */
+
+.menu{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+    margin-bottom:18px;
+}
+
+.menu button{
+    border:none;
+    background:white;
+    color:#9b4268;
+    padding:15px 8px;
+    border-radius:16px;
+    font-size:14px;
+    font-weight:bold;
+    box-shadow:0 4px 15px rgba(180,70,120,.08);
+}
+
+.menu button.ativo{
+    background:#e83e8c;
+    color:white;
+}
+
+/* SEÇÕES */
+
+.secao{
+    display:none;
+}
+
+.secao.ativa{
+    display:block;
+}
+
+/* CARDS */
+
+.card{
+    background:white;
+    padding:18px;
+    border-radius:20px;
+    margin-bottom:15px;
+    box-shadow:0 5px 20px rgba(180,70,120,.08);
+}
+
+.card h2{
+    color:#a93667;
+    font-size:20px;
+    margin-bottom:16px;
+}
+
+/* CAMPOS */
+
+input,
+textarea,
+select{
+    width:100%;
+    padding:14px;
+    margin-bottom:11px;
+    border:1px solid #f2c7d9;
+    border-radius:12px;
+    font-size:15px;
+    background:#fffafd;
+    color:#4a2635;
+    outline:none;
+}
+
+input:focus,
+textarea:focus,
+select:focus{
+    border-color:#e83e8c;
+    box-shadow:0 0 0 3px rgba(232,62,140,.1);
+}
+
+textarea{
+    min-height:100px;
+    resize:vertical;
+}
+
+/* BOTÕES */
+
+.btn{
+    width:100%;
+    border:none;
+    background:linear-gradient(135deg,#e83e8c,#f05da3);
+    color:white;
+    padding:14px;
+    border-radius:12px;
+    font-size:15px;
+    font-weight:bold;
+    box-shadow:0 5px 12px rgba(232,62,140,.2);
+}
+
+.btn:active{
+    transform:scale(.98);
+}
+
+.btn-excluir{
+    background:#e05275;
+    color:white;
+    border:none;
+    padding:9px 13px;
+    border-radius:9px;
+    font-weight:bold;
+}
+
+.acoes{
+    display:flex;
+    gap:8px;
+    margin-top:12px;
+}
+
+/* FOTO */
+
+.foto-area{
+    text-align:center;
+    margin-bottom:15px;
+}
+
+.foto-preview{
+    width:175px;
+    height:175px;
+    object-fit:cover;
+    border-radius:20px;
+    border:3px dashed #f1a9c7;
+    display:block;
+    margin:0 auto 12px;
+    background:#fff4f8;
+}
+
+.foto-label{
+    display:block;
+    background:#fff0f6;
+    color:#a93667;
+    border:1px solid #f3c3d7;
+    padding:13px;
+    border-radius:12px;
+    font-weight:bold;
+}
+
+/* PRODUTO */
+
+.produto{
+    padding:15px 0;
+    border-bottom:1px solid #f7dce8;
+}
+
+.produto:last-child{
+    border-bottom:none;
+}
+
+.produto-topo{
+    display:flex;
+    gap:13px;
+    align-items:flex-start;
+}
+
+.produto img{
+    width:90px;
+    height:90px;
+    object-fit:cover;
+    border-radius:15px;
+    background:#fff0f6;
+    flex-shrink:0;
+}
+
+.produto-info{
+    flex:1;
+}
+
+.produto-info h3{
+    color:#9e315f;
+    font-size:17px;
+    margin-bottom:5px;
+}
+
+.produto-info p{
+    color:#765564;
+    font-size:14px;
+    margin-top:4px;
+    line-height:1.4;
+}
+
+.valor{
+    color:#e83e8c !important;
+    font-weight:bold;
+    font-size:16px !important;
+}
+
+/* RESUMO */
+
+.resumos{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+}
+
+.resumo-box{
+    background:linear-gradient(135deg,#fff0f6,#fff8fb);
+    padding:17px;
+    border-radius:16px;
+    border:1px solid #f7d4e2;
+}
+
+.resumo-box small{
+    color:#956278;
+    display:block;
+    margin-bottom:7px;
+}
+
+.resumo-box strong{
+    color:#d52f79;
+    font-size:19px;
+}
+
+/* CLIENTES / NOTAS / VENDAS */
+
+.cliente-item,
+.nota-item,
+.venda-item{
+    padding:15px 0;
+    border-bottom:1px solid #f7dce8;
+}
+
+.cliente-item:last-child,
+.nota-item:last-child,
+.venda-item:last-child{
+    border-bottom:none;
+}
+
+.cliente-item strong{
+    color:#9e315f;
+}
+
+.parcela{
+    background:#fff3f8;
+    border:1px solid #f6d5e3;
+    padding:11px;
+    border-radius:11px;
+    margin-top:7px;
+}
+
+.parcela strong{
+    display:block;
+    color:#a93667;
+    margin-bottom:4px;
+}
+
+.parcelas-container{
+    margin-top:12px;
+}
+
+.data-parcela{
+    background:#fff5f9;
+    border:1px solid #f4d2df;
+    padding:11px;
+    border-radius:11px;
+    margin-bottom:8px;
+}
+
+.data-parcela label{
+    display:block;
+    color:#a93667;
+    font-weight:bold;
+    margin-bottom:6px;
+}
+
+.data-parcela input{
+    margin-bottom:0;
+}
+
+.vazio{
+    text-align:center;
+    color:#a67b8d;
+    padding:25px 10px;
+}
+
+@media(max-width:400px){
+
+    .resumos{
+        grid-template-columns:1fr;
+    }
+
+    .produto img{
+        width:78px;
+        height:78px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <h1>🌸 Meu Financeiro</h1>
+
+    <p>
+        Organização das suas vendas e produtos
+    </p>
+
+</header>
+
+
+<div class="container">
+
+<!-- MENU -->
+
+<div class="menu">
+
+    <button
+        class="ativo"
+        onclick="abrirSecao('produtos',this)">
+        💄 Produtos
+    </button>
+
+    <button
+        onclick="abrirSecao('clientes',this)">
+        💕 Clientes
+    </button>
+
+    <button
+        onclick="abrirSecao('vendas',this)">
+        💰 Vendas
+    </button>
+
+    <button
+        onclick="abrirSecao('notas',this)">
+        🧾 Notas
+    </button>
+
+    <button
+        onclick="abrirSecao('resumo',this)">
+        📊 Resumo
+    </button>
+
+</div>
+
+
+<!-- ================= PRODUTOS ================= -->
+
+<section
+    id="produtos"
+    class="secao ativa">
+
+<div class="card">
+
+<h2>💄 Cadastrar produto</h2>
+
+<div class="foto-area">
+
+<img
+    id="fotoPreview"
+    class="foto-preview"
+    alt="Foto do produto">
+
+<label class="foto-label">
+
+📷 Tirar foto / escolher da galeria
+
+<input
+    type="file"
+    id="fotoProduto"
+    accept="image/*"
+    capture="environment"
+    onchange="mostrarFoto(event)"
+    style="display:none">
+
+</label>
+
+</div>
+
+
+<input
+    type="text"
+    id="nomeProduto"
+    placeholder="Nome do perfume/produto">
+
+
+<input
+    type="number"
+    id="valorProduto"
+    placeholder="Valor do produto"
+    step="0.01">
+
+
+<textarea
+    id="especificacoesProduto"
+    placeholder="Especificações para identificar o produto"></textarea>
+
+
+<button
+    class="btn"
+    onclick="cadastrarProduto()">
+
+🌸 Cadastrar produto
+
+</button>
+
+</div>
+
+
+<div class="card">
+
+<h2>💗 Meus produtos</h2>
+
+<div id="listaProdutos"></div>
+
+</div>
+
+</section>
+
+
+<!-- ================= CLIENTES ================= -->
+
+<section
+    id="clientes"
+    class="secao">
+
+<div class="card">
+
+<h2>💕 Cadastrar cliente</h2>
+
+<input
+    type="text"
+    id="nomeCliente"
+    placeholder="Nome do cliente">
+
+<button
+    class="btn"
+    onclick="cadastrarCliente()">
+
+Cadastrar cliente
+
+</button>
+
+</div>
+
+
+<div class="card">
+
+<h2>👩 Clientes cadastrados</h2>
+
+<div id="listaClientes"></div>
+
+</div>
+
+</section>
+
+
+<!-- ================= VENDAS ================= -->
+
+<section
+    id="vendas"
+    class="secao">
+
+<div class="card">
+
+<h2>💰 Registrar venda</h2>
+
+
+<select id="clienteVenda">
+
+<option value="">
+Selecione o cliente
+</option>
+
+</select>
+
+
+<select id="produtoVenda">
+
+<option value="">
+Selecione o produto
+</option>
+
+</select>
+
+
+<input
+    type="number"
+    id="quantidadeVenda"
+    min="1"
+    value="1"
+    placeholder="Quantidade">
+
+
+<select
+    id="parcelasVenda"
+    onchange="gerarCamposParcelas()">
+
+<option value="1">
+1 parcela
+</option>
+
+<option value="2">
+2 parcelas
+</option>
+
+<option value="3">
+3 parcelas
+</option>
+
+</select>
+
+
+<div id="camposParcelas"></div>
+
+
+<button
+    class="btn"
+    onclick="registrarVenda()">
+
+💗 Registrar venda
+
+</button>
+
+</div>
+
+
+<div class="card">
+
+<h2>📋 Vendas registradas</h2>
+
+<div id="listaVendas"></div>
+
+</div>
+
+</section>
+
+
+<!-- ================= NOTAS ================= -->
+
+<section
+    id="notas"
+    class="secao">
+
+<div class="card">
+
+<h2>🧾 Cadastrar nota</h2>
+
+
+<input
+    type="text"
+    id="tituloNota"
+    placeholder="Nome / título da nota">
+
+
+<input
+    type="date"
+    id="dataNota">
+
+
+<input
+    type="number"
+    id="valorNota"
+    placeholder="Valor"
+    step="0.01">
+
+
+<textarea
+    id="descricaoNota"
+    placeholder="Descrição / observações"></textarea>
+
+
+<button
+    class="btn"
+    onclick="cadastrarNota()">
+
+🌷 Salvar nota
+
+</button>
+
+</div>
+
+
+<div class="card">
+
+<h2>📋 Minhas notas</h2>
+
+<div id="listaNotas"></div>
+
+</div>
+
+</section>
+
+
+<!-- ================= RESUMO ================= -->
+
+<section
+    id="resumo"
+    class="secao">
+
+<div class="card">
+
+<h2>📊 Resumo financeiro</h2>
+
+
+<div class="resumos">
+
+<div class="resumo-box">
+
+<small>
+💰 Total vendido
+</small>
+
+<strong id="totalVendido">
+R$ 0,00
+</strong>
+
+</div>
+
+
+<div class="resumo-box">
+
+<small>
+💄 Valor dos produtos
+</small>
+
+<strong id="totalProdutos">
+R$ 0,00
+</strong>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+</div>
+
+
+<script>
+
+/* =========================
+   DADOS
+========================= */
+
+let produtos =
+JSON.parse(
+localStorage.getItem("produtos") || "[]"
+);
+
+let clientes =
+JSON.parse(
+localStorage.getItem("clientes") || "[]"
+);
+
+let vendas =
+JSON.parse(
+localStorage.getItem("vendas") || "[]"
+);
+
+let notas =
+JSON.parse(
+localStorage.getItem("notas") || "[]"
+);
+
+let fotoAtual = "";
+
+
+/* =========================
+   MENU
+========================= */
+
+function abrirSecao(id,botao){
+
+document
+.querySelectorAll(".secao")
+.forEach(secao=>{
+secao.classList.remove("ativa");
+});
+
+document
+.getElementById(id)
+.classList.add("ativa");
+
+document
+.querySelectorAll(".menu button")
+.forEach(btn=>{
+btn.classList.remove("ativo");
+});
+
+botao.classList.add("ativo");
+
+atualizarTudo();
+
+}
+
+
+/* =========================
+   FOTO
+========================= */
+
+function mostrarFoto(event){
+
+const arquivo =
+event.target.files[0];
+
+if(!arquivo)return;
+
+const leitor =
+new FileReader();
+
+leitor.onload=function(e){
+
+fotoAtual=e.target.result;
+
+document
+.getElementById("fotoPreview")
+.src=fotoAtual;
+
+};
+
+leitor.readAsDataURL(arquivo);
+
+}
+
+
+/* =========================
+   PRODUTO
+========================= */
+
+function cadastrarProduto(){
+
+const nome=
+document
+.getElementById("nomeProduto")
+.value
+.trim();
+
+const valor=
+parseFloat(
+document
+.getElementById("valorProduto")
+.value
+);
+
+const especificacoes=
+document
+.getElementById("especificacoesProduto")
+.value
+.trim();
+
+
+if(!nome){
+
+alert("Digite o nome do produto.");
+
+return;
+
+}
+
+
+if(isNaN(valor)){
+
+alert("Digite o valor do produto.");
+
+return;
+
+}
+
+
+produtos.push({
+
+id:Date.now(),
+
+nome:nome,
+
+valor:valor,
+
+especificacoes:especificacoes,
+
+foto:fotoAtual
+
+});
+
+
+salvarDados();
+
+limparProduto();
+
+atualizarTudo();
+
+alert("Produto cadastrado! 💗");
+
+}
+
+
+function mostrarProdutos(){
+
+const lista=
+document
+.getElementById("listaProdutos");
+
+if(produtos.length===0){
+
+lista.innerHTML=
+'<div class="vazio">Nenhum produto cadastrado.</div>';
+
+return;
+
+}
+
+
+lista.innerHTML="";
+
+
+produtos.forEach(produto=>{
+
+const div=
+document.createElement("div");
+
+div.className="produto";
+
+
+div.innerHTML=`
+
+<div class="produto-topo">
+
+<img
+src="${produto.foto || ""}"
+alt="Produto">
+
+<div class="produto-info">
+
+<h3>
+${escaparHTML(produto.nome)}
+</h3>
+
+<p class="valor">
+R$ ${formatarValor(produto.valor)}
+</p>
+
+${
+produto.especificacoes
+?
+`<p>
+${escaparHTML(produto.especificacoes)}
+</p>`
+:""
+}
+
+</div>
+
+</div>
+
+
+<div class="acoes">
+
+<button
+class="btn-excluir"
+onclick="excluirProduto(${produto.id})">
+
+Excluir
+
+</button>
+
+</div>
+
+`;
+
+
+lista.appendChild(div);
+
+});
+
+}
+
+
+function excluirProduto(id){
+
+if(!confirm(
+"Deseja excluir este produto?"
+))return;
+
+
+produtos=
+produtos.filter(
+produto=>produto.id!==id
+);
+
+
+salvarDados();
+
+atualizarTudo();
+
+}
+
+
+function limparProduto(){
+
+document
+.getElementById("nomeProduto")
+.value="";
+
+document
+.getElementById("valorProduto")
+.value="";
+
+document
+.getElementById("especificacoesProduto")
+.value="";
+
+document
+.getElementById("fotoProduto")
+.value="";
+
+document
+.getElementById("fotoPreview")
+.src="";
+
+fotoAtual="";
+
+}
+
+
+/* =========================
+   CLIENTES
+========================= */
+
+function cadastrarCliente(){
+
+const campo=
+document
+.getElementById("nomeCliente");
+
+const nome=
+campo.value.trim();
+
+
+if(!nome){
+
+alert("Digite o nome do cliente.");
+
+return;
+
+}
+
+
+clientes.push({
+
+id:Date.now(),
+
+nome:nome
+
+});
+
+
+salvarDados();
+
+campo.value="";
+
+atualizarTudo();
+
+alert("Cliente cadastrado! 💕");
+
+}
+
+
+function mostrarClientes(){
+
+const lista=
+document
+.getElementById("listaClientes");
+
+
+if(clientes.length===0){
+
+lista.innerHTML=
+'<div class="vazio">Nenhum cliente cadastrado.</div>';
+
+return;
+
+}
+
+
+lista.innerHTML="";
+
+
+clientes.forEach(cliente=>{
+
+const div=
+document.createElement("div");
+
+div.className="cliente-item";
+
+
+div.innerHTML=`
+
+<strong>
+${escaparHTML(cliente.nome)}
+</strong>
+
+<div class="acoes">
+
+<button
+class="btn-excluir"
+onclick="excluirCliente(${cliente.id})">
+
+Excluir
+
+</button>
+
+</div>
+
+`;
+
+
+lista.appendChild(div);
+
+});
+
+}
+
+
+function excluirCliente(id){
+
+if(
+vendas.some(
+venda=>venda.clienteId===id
+)
+){
+
+alert(
+"Este cliente possui vendas registradas."
+);
+
+return;
+
+}
+
+
+if(!confirm(
+"Deseja excluir este cliente?"
+))return;
+
+
+clientes=
+clientes.filter(
+cliente=>cliente.id!==id
+);
+
+
+salvarDados();
+
+atualizarTudo();
+
+}
+
+
+/* =========================
+   SELEÇÕES
+========================= */
+
+function atualizarSelecoes(){
+
+const clienteSelect=
+document
+.getElementById("clienteVenda");
+
+const produtoSelect=
+document
+.getElementById("produtoVenda");
+
+
+clienteSelect.innerHTML=
+`<option value="">
+Selecione o cliente
+</option>`;
+
+
+clientes.forEach(cliente=>{
+
+const option=
+document.createElement("option");
+
+option.value=cliente.id;
+
+option.textContent=cliente.nome;
+
+clienteSelect.appendChild(option);
+
+});
+
+
+produtoSelect.innerHTML=
+`<option value="">
+Selecione o produto
+</option>`;
+
+
+produtos.forEach(produto=>{
+
+const option=
+document.createElement("option");
+
+option.value=produto.id;
+
+option.textContent=
+produto.nome+
+" - R$ "+
+formatarValor(produto.valor);
+
+produtoSelect.appendChild(option);
+
+});
+
+}
+
+
+/* =========================
+   PARCELAS
+========================= */
+
+function gerarCamposParcelas(){
+
+const quantidade=
+Number(
+document
+.getElementById("parcelasVenda")
+.value
+);
+
+
+const container=
+document
+.getElementById("camposParcelas");
+
+
+container.innerHTML="";
+
+
+for(
+let i=1;
+i<=quantidade;
+i++
+){
+
+const div=
+document.createElement("div");
+
+div.className=
+"data-parcela";
+
+
+div.innerHTML=`
+
+<label>
+Parcela ${i} — data opcional
+</label>
+
+<input
+type="date"
+id="dataParcela${i}">
+
+`;
+
+
+container.appendChild(div);
+
+}
+
+}
+
+
+/* =========================
+   VENDA
+========================= */
+
+function registrarVenda(){
+
+const clienteId=
+Number(
+document
+.getElementById("clienteVenda")
+.value
+);
+
+
+const produtoId=
+Number(
+document
+.getElementById("produtoVenda")
+.value
+);
+
+
+const quantidade=
+Number(
+document
+.getElementById("quantidadeVenda")
+.value
+);
+
+
+const quantidadeParcelas=
+Number(
+document
+.getElementById("parcelasVenda")
+.value
+);
+
+
+if(!clienteId){
+
+alert("Selecione o cliente.");
+
+return;
+
+}
+
+
+if(!produtoId){
+
+alert("Selecione o produto.");
+
+return;
+
+}
+
+
+if(!quantidade || quantidade<1){
+
+alert("Digite a quantidade.");
+
+return;
+
+}
+
+
+const cliente=
+clientes.find(
+c=>c.id===clienteId
+);
+
+
+const produto=
+produtos.find(
+p=>p.id===produtoId
+);
+
+
+const valorTotal=
+produto.valor*quantidade;
+
+
+const valorParcela=
+valorTotal/quantidadeParcelas;
+
+
+const parcelas=[];
+
+
+for(
+let i=1;
+i<=quantidadeParcelas;
+i++
+){
+
+const campo=
+document
+.getElementById(
+"dataParcela"+i
+);
+
+
+parcelas.push({
+
+numero:i,
+
+valor:valorParcela,
+
+data:campo
+?campo.value
+:""
+
+});
+
+}
+
+
+vendas.push({
+
+id:Date.now(),
+
+clienteId:cliente.id,
+
+clienteNome:cliente.nome,
+
+produtoId:produto.id,
+
+produtoNome:produto.nome,
+
+quantidade:quantidade,
+
+valorTotal:valorTotal,
+
+quantidadeParcelas:
+quantidadeParcelas,
+
+parcelas:parcelas,
+
+dataVenda:
+new Date()
+.toISOString()
+.split("T")[0]
+
+});
+
+
+salvarDados();
+
+limparVenda();
+
+atualizarTudo();
+
+alert("Venda registrada! 💰");
+
+}
+
+
+/* =========================
+   VENDAS
+========================= */
+
+function mostrarVendas(){
+
+const lista=
+document
+.getElementById("listaVendas");
+
+
+if(vendas.length===0){
+
+lista.innerHTML=
+'<div class="vazio">Nenhuma venda registrada.</div>';
+
+return;
+
+}
+
+
+lista.innerHTML="";
+
+
+vendas
+.slice()
+.reverse()
+.forEach(venda=>{
+
+const div=
+document.createElement("div");
+
+div.className="venda-item";
+
+
+let parcelasHTML="";
+
+
+venda.parcelas.forEach(parcela=>{
+
+parcelasHTML+=`
+
+<div class="parcela">
+
+<strong>
+Parcela ${parcela.numero}
+</strong>
+
+R$ ${formatarValor(parcela.valor)}
+
+<br>
+
+${
+parcela.data
+?
+"Data: "+formatarData(parcela.data)
+:
+"Data não informada"
+}
+
+</div>
+
+`;
+
+});
+
+
+div.innerHTML=`
+
+<h3>
+${escaparHTML(venda.produtoNome)}
+</h3>
+
+<p>
+Cliente:
+<strong>
+${escaparHTML(venda.clienteNome)}
+</strong>
+</p>
+
+<p>
+Quantidade:
+${venda.quantidade}
+</p>
+
+<p class="valor">
+Total:
+R$ ${formatarValor(venda.valorTotal)}
+</p>
+
+<p>
+${venda.quantidadeParcelas}
+parcela(s)
+</p>
+
+<div class="parcelas-container">
+
+${parcelasHTML}
+
+</div>
+
+
+<div class="acoes">
+
+<button
+class="btn-excluir"
+onclick="excluirVenda(${venda.id})">
+
+Excluir venda
+
+</button>
+
+</div>
+
+`;
+
+
+lista.appendChild(div);
+
+});
+
+}
+
+
+function excluirVenda(id){
+
+if(!confirm(
+"Deseja excluir esta venda?"
+))return;
+
+
+vendas=
+vendas.filter(
+venda=>venda.id!==id
+);
+
+
+salvarDados();
+
+atualizarTudo();
+
+}
+
+
+/* =========================
+   NOTAS
+========================= */
+
+function cadastrarNota(){
+
+const titulo=
+document
+.getElementById("tituloNota")
+.value
+.trim();
+
+
+const data=
+document
+.getElementById("dataNota")
+.value;
+
+
+const valor=
+parseFloat(
+document
+.getElementById("valorNota")
+.value
+)||0;
+
+
+const descricao=
+document
+.getElementById("descricaoNota")
+.value
+.trim();
+
+
+if(!titulo){
+
+alert("Digite o título da nota.");
+
+return;
+
+}
+
+
+notas.push({
+
+id:Date.now(),
+
+titulo:titulo,
+
+data:data,
+
+valor:valor,
+
+descricao:descricao
+
+});
+
+
+salvarDados();
+
+
+document
+.getElementById("tituloNota")
+.value="";
+
+document
+.getElementById("dataNota")
+.value="";
+
+document
+.getElementById("valorNota")
+.value="";
+
+document
+.getElementById("descricaoNota")
+.value="";
+
+
+atualizarTudo();
+
+alert("Nota salva! 🧾");
+
+}
+
+
+function mostrarNotas(){
+
+const lista=
+document
+.getElementById("listaNotas");
+
+
+if(notas.length===0){
+
+lista.innerHTML=
+'<div class="vazio">Nenhuma nota cadastrada.</div>';
+
+return;
+
+}
+
+
+lista.innerHTML="";
+
+
+notas
+.slice()
+.reverse()
+.forEach(nota=>{
+
+const div=
+document.createElement("div");
+
+div.className="nota-item";
+
+
+div.innerHTML=`
+
+<h3>
+${escaparHTML(nota.titulo)}
+</h3>
+
+${
+nota.data
+?
+`<p>
+Data: ${formatarData(nota.data)}
+</p>`
+:""
+}
+
+${
+nota.valor>0
+?
+`<p class="valor">
+R$ ${formatarValor(nota.valor)}
+</p>`
+:""
+}
+
+${
+nota.descricao
+?
+`<p>
+${escaparHTML(nota.descricao)}
+</p>`
+:""
+}
+
+<div class="acoes">
+
+<button
+class="btn-excluir"
+onclick="excluirNota(${nota.id})">
+
+Excluir
+
+</button>
+
+</div>
+
+`;
+
+
+lista.appendChild(div);
+
+});
+
+}
+
+
+function excluirNota(id){
+
+if(!confirm(
+"Deseja excluir esta nota?"
+))return;
+
+
+notas=
+notas.filter(
+nota=>nota.id!==id
+);
+
+
+salvarDados();
+
+atualizarTudo();
+
+}
+
+
+/* =========================
+   RESUMO
+========================= */
+
+function atualizarResumo(){
+
+let totalVendido=0;
+
+vendas.forEach(venda=>{
+
+totalVendido+=
+Number(venda.valorTotal)||0;
+
+});
+
+
+let totalProdutos=0;
+
+produtos.forEach(produto=>{
+
+totalProdutos+=
+Number(produto.valor)||0;
+
+});
+
+
+document
+.getElementById("totalVendido")
+.textContent=
+"R$ "+
+formatarValor(totalVendido);
+
+
+document
+.getElementById("totalProdutos")
+.textContent=
+"R$ "+
+formatarValor(totalProdutos);
+
+}
+
+
+/* =========================
+   LIMPAR VENDA
+========================= */
+
+function limparVenda(){
+
+document
+.getElementById("clienteVenda")
+.value="";
+
+document
+.getElementById("produtoVenda")
+.value="";
+
+document
+.getElementById("quantidadeVenda")
+.value="1";
+
+document
+.getElementById("parcelasVenda")
+.value="1";
+
+document
+.getElementById("camposParcelas")
+.innerHTML="";
+
+}
+
+
+/* =========================
+   SALVAR
+========================= */
+
+function salvarDados(){
+
+localStorage.setItem(
+"produtos",
+JSON.stringify(produtos)
+);
+
+localStorage.setItem(
+"clientes",
+JSON.stringify(clientes)
+);
+
+localStorage.setItem(
+"vendas",
+JSON.stringify(vendas)
+);
+
+localStorage.setItem(
+"notas",
+JSON.stringify(notas)
+);
+
+}
+
+
+/* =========================
+   ATUALIZAR
+========================= */
+
+function atualizarTudo(){
+
+mostrarProdutos();
+
+mostrarClientes();
+
+mostrarVendas();
+
+mostrarNotas();
+
+atualizarSelecoes();
+
+atualizarResumo();
+
+}
+
+
+/* =========================
+   FORMATAÇÕES
+========================= */
+
+function formatarValor(valor){
+
+return Number(valor||0)
+.toFixed(2)
+.replace(".",",");
+
+}
+
+
+function formatarData(data){
+
+if(!data)return"";
+
+const partes=data.split("-");
+
+if(partes.length!==3)
+return data;
+
+return(
+partes[2]+"/"+
+partes[1]+"/"+
+partes[0]
+);
+
+}
+
+
+function escaparHTML(texto){
+
+return String(texto||"")
+.replace(/&/g,"&amp;")
+.replace(/</g,"&lt;")
+.replace(/>/g,"&gt;")
+.replace(/"/g,"&quot;")
+.replace(/'/g,"&#039;");
+
+}
+
+
+/* =========================
+   INICIAR
+========================= */
+
+gerarCamposParcelas();
+
+atualizarTudo();
+
+</script>
+
+</body>
+</html>
